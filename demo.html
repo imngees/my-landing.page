@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>서비스 체험하기</title>
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Pretendard', -apple-system, sans-serif;
+      background: #F5F0E8;
+      min-height: 100vh;
+      padding: 30px 20px;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    /* 헤더 */
+    .header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .header h1 {
+      font-size: 32px;
+      font-weight: 800;
+      color: #222;
+      margin-bottom: 10px;
+    }
+
+    .header p {
+      font-size: 16px;
+      color: #666;
+    }
+
+    /* 서비스 선택 화면 */
+    .service-select {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .service-card {
+      background: #fff;
+      border-radius: 24px;
+      padding: 40px 30px;
+      text-align: center;
+      width: 280px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.15);
+    }
+
+    .card-icon {
+      font-size: 64px;
+      margin-bottom: 20px;
+    }
+
+    .service-card h3 {
+      font-size: 22px;
+      font-weight: 800;
+      color: #222;
+      margin-bottom: 12px;
+    }
+
+    .service-card p {
+      font-size: 15px;
+      color: #666;
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+
+    /* 체험해보기 버튼 */
+    .try-button {
+      width: 100%;
+      padding: 14px 24px;
+      border: none;
+      border-radius: 50px;
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .try-button:hover {
+      transform: scale(1.05);
+    }
+
+    .try-button.pink { background: linear-gradient(135deg, #FF7F7F, #FF5252); }
+    .try-button.blue { background: linear-gradient(135deg, #42A5F5, #1E88E5); }
+    .try-button.green { background: linear-gradient(135deg, #66BB6A, #43A047); }
+
+    /* 카드 배경색 */
+    .card-pink { border-top: 5px solid #FF7F7F; }
+    .card-blue { border-top: 5px solid #42A5F5; }
+    .card-green { border-top: 5px solid #66BB6A; }
+
+    /* 서비스 체험 화면 */
+    .service-demo {
+      background: #fff;
+      border-radius: 24px;
+      padding: 30px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+    }
+
+    .back-button {
+      background: none;
+      border: none;
+      font-size: 16px;
+      color: #666;
+      cursor: pointer;
+      margin-bottom: 20px;
+      padding: 8px 0;
+    }
+
+    .back-button:hover {
+      color: #222;
+    }
+
+    .demo-container {
+      text-align: center;
+    }
+
+    .demo-container h2 {
+      font-size: 28px;
+      font-weight: 800;
+      margin-bottom: 30px;
+    }
+
+    /* 프로필 슬롯 */
+    .profile-slot {
+      width: 120px;
+      height: 120px;
+      background: #f5f5f5;
+      border-radius: 50%;
+      margin: 0 auto 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 4px solid #FFE0E0;
+    }
+
+    .profile-slot.spinning {
+      animation: pulse 0.3s infinite;
+    }
+
+    .profile-image {
+      font-size: 60px;
+    }
+
+    /* 액션 버튼 */
+    .action-button {
+      padding: 16px 40px;
+      border: none;
+      border-radius: 50px;
+      font-size: 18px;
+      font-weight: 700;
+      color: #fff;
+      cursor: pointer;
+      transition: transform 0.2s;
+      margin-top: 20px;
+    }
+
+    .action-button:hover:not(:disabled) {
+      transform: scale(1.03);
+    }
+
+    .action-button:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+
+    .action-button.pink { background: linear-gradient(135deg, #FF7F7F, #FF5252); }
+    .action-button.blue { background: linear-gradient(135deg, #42A5F5, #1E88E5); }
+    .action-button.green { background: linear-gradient(135deg, #66BB6A, #43A047); }
+
+    /* 결과 카드 */
+    .result-card {
+      background: #FAFAFA;
+      border-radius: 20px;
+      padding: 30px;
+      margin-top: 30px;
+      text-align: center;
+    }
+
+    .result-card h3 {
+      font-size: 22px;
+      margin-bottom: 24px;
+    }
+
+    .highlight { font-weight: 800; font-size: 1.3em; }
+    .highlight.pink { color: #FF5252; }
+    .highlight.green { color: #43A047; }
+
+    /* 매칭 리스트 */
+    .match-list, .info-list {
+      list-style: none;
+      text-align: left;
+      margin: 20px 0;
+    }
+
+    .match-list li, .info-list li {
+      display: flex;
+      align-items: center;
+      padding: 14px 16px;
+      background: #fff;
+      border-radius: 12px;
+      margin-bottom: 10px;
+      font-size: 15px;
+    }
+
+    .match-list li .icon, .info-list li .icon {
+      font-size: 20px;
+      margin-right: 12px;
+    }
+
+    .match-list li .value, .info-list li .value {
+      margin-left: auto;
+      font-weight: 600;
+      color: #333;
+    }
+
+    .tag {
+      margin-left: 10px;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .tag.green {
+      background: #E8F5E9;
+      color: #2E7D32;
+    }
+
+    /* 세탁기 그리드 */
+    .machine-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      max-width: 400px;
+      margin: 20px auto;
+    }
+
+    .machine {
+      background: #f9f9f9;
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+      position: relative;
+      transition: all 0.3s;
+    }
+
+    .machine.available {
+      cursor: pointer;
+      border: 3px solid #4CAF50;
+    }
+
+    .machine.available:hover {
+      background: #E8F5E9;
+      transform: scale(1.03);
+    }
+
+    .machine.in-use {
+      border: 3px solid #EF5350;
+      opacity: 0.8;
+    }
+
+    .status-light {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      position: absolute;
+      top: 12px;
+      right: 12px;
+    }
+
+    .status-light.green {
+      background: #4CAF50;
+      box-shadow: 0 0 10px #4CAF50;
+      animation: blink 2s infinite;
+    }
+
+    .status-light.red {
+      background: #EF5350;
+      box-shadow: 0 0 10px #EF5350;
+    }
+
+    .machine-icon {
+      font-size: 40px;
+      margin-bottom: 8px;
+    }
+
+    .machine p {
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .status-text {
+      font-size: 13px;
+    }
+
+    .status-text.available { color: #4CAF50; font-weight: 600; }
+    .status-text.in-use { color: #EF5350; }
+
+    .status-summary {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin: 20px 0;
+      font-size: 15px;
+    }
+
+    /* 태그 버튼 */
+    .tag-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin: 24px 0;
+    }
+
+    .tag-btn {
+      padding: 12px 18px;
+      border: 2px solid #ddd;
+      border-radius: 25px;
+      background: #fff;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tag-btn:hover {
+      border-color: #bbb;
+    }
+
+    .tag-btn.selected {
+      border-color: #4CAF50;
+      background: #E8F5E9;
+      color: #2E7D32;
+      font-weight: 600;
+    }
+
+    /* 지도 미리보기 */
+    .map-preview {
+      background: #E8F5E9;
+      border-radius: 16px;
+      padding: 30px;
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .map-area {
+      font-size: 60px;
+      opacity: 0.3;
+    }
+
+    .map-highlight {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: #4CAF50;
+      color: #fff;
+      padding: 10px 24px;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 18px;
+    }
+
+    /* 성공 메시지 */
+    .success-message {
+      background: #E8F5E9;
+      color: #2E7D32;
+      padding: 16px;
+      border-radius: 12px;
+      font-weight: 700;
+      margin-top: 20px;
+    }
+
+    /* 푸터 */
+    .footer {
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    .home-button {
+      display: inline-block;
+      padding: 14px 30px;
+      background: #fff;
+      color: #666;
+      text-decoration: none;
+      border-radius: 50px;
+      font-weight: 600;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      transition: all 0.2s;
+    }
+
+    .home-button:hover {
+      background: #222;
+      color: #fff;
+    }
+
+    /* 애니메이션 */
+    .fade-in {
+      animation: fadeIn 0.5s ease;
+    }
+
+     @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+     @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+     @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+
+    /* 반응형 */
+     @media (max-width: 900px) {
+      .service-select {
+        flex-direction: column;
+        align-items: center;
+      }
+      .service-card {
+        width: 100%;
+        max-width: 350px;
+      }
+    }
+
+    /* 지도 컨테이너 */
+    .map-container {
+      margin: 30px 0;
+      border-radius: 20px;
+      overflow: hidden;
+      background: #f5f5f5;
+      min-height: 200px;
+    }
+
+    /* 물음표 상태 (선택 전) */
+    .map-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 200px;
+      background: linear-gradient(135deg, #E8F5E9 0%, #C8E6C9 100%);
+    }
+
+    .map-question {
+      font-size: 80px;
+      margin-bottom: 16px;
+      animation: bounce 2s infinite;
+    }
+
+    .map-placeholder p {
+      font-size: 15px;
+      color: #666;
+    }
+
+    /* 물음표 바운스 애니메이션 */
+     @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    /* 추천 후 지도 미리보기 */
+    .map-preview-result {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 200px;
+      background: linear-gradient(135deg, #E8F5E9 0%, #A5D6A7 100%);
+      position: relative;
+    }
+
+    .map-preview-result .map-pin {
+      font-size: 60px;
+      animation: pulse 1.5s infinite;
+    }
+
+    .map-preview-result .location-name {
+      position: absolute;
+      background: #4CAF50;
+      color: #fff;
+      padding: 10px 24px;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 18px;
+      margin-top: 80px;
+    }
+
+    /* 실제 지도 보기 */
+    .map-view {
+      background: #fff;
+      border-radius: 20px;
+      margin-top: 20px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+      overflow: hidden;
+    }
+
+    .map-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 20px;
+      background: #4CAF50;
+      color: #fff;
+    }
+
+    .map-header h4 {
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .close-map {
+      background: rgba(255,255,255,0.2);
+      border: none;
+      color: #fff;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .close-map:hover {
+      background: rgba(255,255,255,0.3);
+    }
+
+    .map-iframe-container {
+      padding: 16px;
+    }
+
+    .map-info {
+      padding: 16px 20px;
+      background: #f9f9f9;
+      border-top: 1px solid #eee;
+    }
+
+    .map-info p {
+      margin: 4px 0;
+      font-size: 14px;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    
+    <!-- 헤더 -->
+    <div class="header">
+      <h1>🚀 서비스 미리 체험하기</h1>
+      <p>실제 서비스가 어떻게 작동하는지 체험해보세요</p>
+    </div>
+
+    <!-- 1단계: 서비스 선택 화면 -->
+    <div id="serviceSelect" class="service-select">
+      
+      <!-- 룸메이트 매칭 카드 -->
+      <div class="service-card card-pink">
+        <div class="card-icon">💕</div>
+        <h3>룸메이트 매칭</h3>
+        <p>나와 생활 패턴이 맞는<br>룸메이트 찾기</p>
+        <button class="try-button pink" onclick="showService('matching')">체험해보기</button>
+      </div>
+
+      <!-- 시설 현황 카드 -->
+      <div class="service-card card-blue">
+        <div class="card-icon">🔔</div>
+        <h3>시설 현황</h3>
+        <p>세탁실, 샤워실<br>실시간 확인</p>
+        <button class="try-button blue" onclick="showService('facility')">체험해보기</button>
+      </div>
+
+      <!-- 동네 추천 카드 -->
+      <div class="service-card card-green">
+        <div class="card-icon">📊</div>
+        <h3>동네 추천</h3>
+        <p>데이터 기반<br>최적 주거지 추천</p>
+        <button class="try-button green" onclick="showService('recommend')">체험해보기</button>
+      </div>
+
+    </div>
+
+    <!-- 2단계: 룸메이트 매칭 체험 화면 -->
+    <div id="serviceMatching" class="service-demo" style="display:none;">
+      <button class="back-button" onclick="goBack()">← 다른 서비스 보기</button>
+      <div class="demo-container">
+        <h2>💕 룸메이트 매칭</h2>
+        <div class="profile-slot" id="profileSlot">
+          <div class="profile-image">👤</div>
+        </div>
+        <button id="matchBtn" class="action-button pink" onclick="startMatching()">매칭 시작하기</button>
+        <div id="matchResult" class="result-card" style="display:none;">
+          <h3>🎉 김OO님과 <span class="highlight pink">92%</span> 일치!</h3>
+          <ul class="match-list">
+            <li><span class="icon">🛏️</span> 취침 시간 <span class="value">23:00</span> <span class="tag green">동일</span></li>
+            <li><span class="icon">🧹</span> 청소 주기 <span class="value">주 2회</span> <span class="tag green">동일</span></li>
+            <li><span class="icon">🔇</span> 소음 민감도 <span class="value">높음</span> <span class="tag green">동일</span></li>
+            <li><span class="icon">🚬</span> 흡연 여부 <span class="value">비흡연</span> <span class="tag green">동일</span></li>
+          </ul>
+          <button class="action-button pink">💬 메시지 보내기</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2단계: 시설 현황 체험 화면 -->
+    <div id="serviceFacility" class="service-demo" style="display:none;">
+      <button class="back-button" onclick="goBack()">← 다른 서비스 보기</button>
+      <div class="demo-container">
+        <h2>🔔 시설 현황</h2>
+        <h4>📍 세탁실 (B1층)</h4>
+        <div class="machine-grid">
+          <div class="machine available" onclick="selectMachine(1)">
+            <div class="status-light green"></div>
+            <div class="machine-icon">🧺</div>
+            <p>1번기</p>
+            <span class="status-text available">사용 가능</span>
+          </div>
+          <div class="machine in-use">
+            <div class="status-light red"></div>
+            <div class="machine-icon">🧺</div>
+            <p>2번기</p>
+            <span class="status-text in-use">12분 남음</span>
+          </div>
+          <div class="machine in-use">
+            <div class="status-light red"></div>
+            <div class="machine-icon">🧺</div>
+            <p>3번기</p>
+            <span class="status-text in-use">23분 남음</span>
+          </div>
+          <div class="machine available" onclick="selectMachine(4)">
+            <div class="status-light green"></div>
+            <div class="machine-icon">🧺</div>
+            <p>4번기</p>
+            <span class="status-text available">사용 가능</span>
+          </div>
+        </div>
+        <div class="status-summary">
+          <span>🟢 사용 가능: <strong>2대</strong></span>
+          <span>🔴 사용 중: <strong>2대</strong></span>
+        </div>
+        <button id="alarmBtn" class="action-button blue" onclick="setAlarm()">🔔 빈 자리 알림 받기</button>
+        <div id="alarmMsg" class="success-message" style="display:none;">✅ 알림이 설정되었습니다!</div>
+      </div>
+    </div>
+
+    <!-- 2단계: 동네 추천 체험 화면 -->
+    <div id="serviceRecommend" class="service-demo" style="display:none;">
+      <button class="back-button" onclick="goBack()">← 다른 서비스 보기</button>
+      <div class="demo-container">
+        <h2>📊 동네 추천</h2>
+        <h4>🏷️ 원하는 조건을 선택하세요</h4>
+        <div class="tag-buttons">
+          <button class="tag-btn" onclick="toggleTag(this)">🔇 조용한 곳</button>
+          <button class="tag-btn" onclick="toggleTag(this)">💰 월세 50만원 이하</button>
+          <button class="tag-btn" onclick="toggleTag(this)">🚶 학교 10분 이내</button>
+          <button class="tag-btn" onclick="toggleTag(this)">🏪 편의시설 많은 곳</button>
+        </div>
+        
+        <!-- 지도 미리보기 (물음표 상태) -->
+        <div class="map-container" id="mapContainer">
+          <div class="map-placeholder">
+            <div class="map-question">❓</div>
+            <p>조건을 선택하고 추천받기를 눌러주세요</p>
+          </div>
+        </div>
+        
+        <button id="searchBtn" class="action-button green" onclick="searchRecommend()">📊 추천받기</button>
+        
+        <!-- 추천 결과 -->
+        <div id="recommendResult" class="result-card" style="display:none;">
+          <h3>🏆 1위 추천: <span class="highlight green">서창동</span></h3>
+          <ul class="info-list">
+            <li><span class="icon">💰</span> 평균 월세 <span class="value">45만원</span></li>
+            <li><span class="icon">🔇</span> 소음 등급 <span class="value">★★★★☆</span></li>
+            <li><span class="icon">🚶</span> 학교 거리 <span class="value">도보 12분</span></li>
+            <li><span class="icon">🏪</span> 편의시설 <span class="value">편의점 3개</span></li>
+          </ul>
+          <button class="action-button green" onclick="showMap()">🗺️ 지도에서 보기</button>
+        </div>
+        
+        <!-- 실제 지도 (클릭하면 표시) -->
+        <div id="mapView" class="map-view" style="display:none;">
+          <div class="map-header">
+            <h4>📍 서창동 위치</h4>
+            <button class="close-map" onclick="closeMap()">✕</button>
+          </div>
+          <div class="map-iframe-container">
+            <iframe 
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d12345.67890!2d126.9780!3d37.5665!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzfCsDMzJzU5LjQiTiAxMjbCsDU4JzQwLjgiRQ!5e0!3m2!1sko!2skr!4v1234567890"
+              width="100%" 
+              height="300" 
+              style="border:0; border-radius:16px;"
+              allowfullscreen="" 
+              loading="lazy">
+            </iframe>
+          </div>
+          <div class="map-info">
+            <p>🏠 <strong>서창동</strong></p>
+            <p>학교에서 도보 12분 거리의 조용한 주거 지역</p>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+
+    <!-- 메인으로 돌아가기 -->
+    <div class="footer">
+      <a href="index.html" class="home-button">🏠 메인으로 돌아가기</a>
+    </div>
+
+  </div>
+
+  <script>
+    // 서비스 선택 → 체험 화면 전환
+    function showService(service) {
+      document.getElementById('serviceSelect').style.display = 'none';
+      
+      if(service === 'matching') {
+        document.getElementById('serviceMatching').style.display = 'block';
+      } else if(service === 'facility') {
+        document.getElementById('serviceFacility').style.display = 'block';
+      } else if(service === 'recommend') {
+        document.getElementById('serviceRecommend').style.display = 'block';
+      }
+    }
+
+    // 뒤로가기
+    function goBack() {
+      document.querySelectorAll('.service-demo').forEach(el => el.style.display = 'none');
+      document.getElementById('serviceSelect').style.display = 'flex';
+      
+      // 상태 초기화
+      document.getElementById('matchBtn').style.display = 'block';
+      document.getElementById('matchBtn').textContent = '매칭 시작하기';
+      document.getElementById('matchBtn').disabled = false;
+      document.getElementById('matchResult').style.display = 'none';
+      document.getElementById('profileSlot').querySelector('.profile-image').textContent = '👤';
+      
+      document.getElementById('alarmBtn').style.display = 'block';
+      document.getElementById('alarmMsg').style.display = 'none';
+      
+      document.getElementById('searchBtn').style.display = 'block';
+      document.getElementById('searchBtn').textContent = '📊 추천받기';
+      document.getElementById('searchBtn').disabled = false;
+      document.getElementById('recommendResult').style.display = 'none';
+      document.querySelectorAll('.tag-btn').forEach(btn => btn.classList.remove('selected'));
+    }
+
+    // 룸메이트 매칭
+    function startMatching() {
+      const slot = document.getElementById('profileSlot');
+      const result = document.getElementById('matchResult');
+      const btn = document.getElementById('matchBtn');
+      
+      btn.disabled = true;
+      btn.textContent = '매칭 중...';
+      
+      let profiles = ['👤', '👩', '👨', '🧑', '👩‍🦱', '👨‍🦰', '🧑‍🦳', '👧', '🧔'];
+      let i = 0;
+      let spinning = setInterval(() => {
+        slot.querySelector('.profile-image').textContent = profiles[i % profiles.length];
+        slot.classList.add('spinning');
+        i++;
+      }, 100);
+      
+      setTimeout(() => {
+        clearInterval(spinning);
+        slot.classList.remove('spinning');
+        slot.querySelector('.profile-image').textContent = '👩';
+        btn.style.display = 'none';
+        result.style.display = 'block';
+        result.classList.add('fade-in');
+      }, 2500);
+    }
+
+    // 세탁기 선택
+    function selectMachine(num) {
+      alert('🧺 ' + num + '번 세탁기를 선택했습니다!\n\n(실제 서비스에서는 예약이 진행됩니다)');
+    }
+
+    // 알림 설정
+    function setAlarm() {
+      document.getElementById('alarmBtn').style.display = 'none';
+      document.getElementById('alarmMsg').style.display = 'block';
+    }
+
+    // 태그 토글
+    function toggleTag(btn) {
+      btn.classList.toggle('selected');
+    }
+
+    // 동네 추천
+    function searchRecommend() {
+      const btn = document.getElementById('searchBtn');
+      const result = document.getElementById('recommendResult');
+      const mapContainer = document.getElementById('mapContainer');
+      
+      btn.textContent = '분석 중...';
+      btn.disabled = true;
+      
+      // 지도에 로딩 표시
+      mapContainer.innerHTML = `
+        <div class="map-placeholder">
+          <div class="map-question" style="animation: spin 1s linear infinite;">🔍</div>
+          <p>최적의 동네를 찾는 중...</p>
+        </div>
+      `;
+      
+      setTimeout(() => {
+        // 지도에 결과 표시 (핀 + 서창동)
+        mapContainer.innerHTML = `
+          <div class="map-preview-result">
+            <div class="map-pin">📍</div>
+            <div class="location-name">서창동</div>
+          </div>
+        `;
+        
+        btn.style.display = 'none';
+        result.style.display = 'block';
+        result.classList.add('fade-in');
+      }, 2000);
+    }
+
+    // 지도에서 보기 클릭
+    function showMap() {
+      const mapView = document.getElementById('mapView');
+      mapView.style.display = 'block';
+      mapView.classList.add('fade-in');
+      mapView.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // 지도 닫기
+    function closeMap() {
+      document.getElementById('mapView').style.display = 'none';
+    }
+
+    // 스핀 애니메이션 추가
+    const style = document.createElement('style');
+    style.textContent = `
+      @keyframes spin {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+    `;
+    document.head.appendChild(style);
+  </script>
+</body>
+</html>

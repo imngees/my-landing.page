@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>기숙사 생활 개선 서비스</title>
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Pretendard', sans-serif;
+      background: linear-gradient(180deg, #FFE4E8 0%, #F5F0E8 100%);
+      min-height: 100vh;
+      padding: 40px 15px;
+    }
+    
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    
+    /* 헤더 */
+    .header {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+    
+    .header h1 {
+      font-size: 38px;
+      font-weight: 800;
+      color: #333;
+    }
+    
+    /* 말풍선 카드 컨테이너 */
+.cards {
+  display: flex;
+  justify-content: center;
+  gap: 32px; /* Increased for wider spacing */
+  margin-bottom: 70px; /* Adjusted */
+}
+
+/* 말풍선 카드 */
+.card {
+  background: #fff;
+  padding: 32px 24px 28px;
+  border-radius: 24px;
+  max-width: 300px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+  position: relative;
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+/* ⭐ 마우스 올리면 카드 올라가는 효과 */
+.card:hover {
+  transform: translateY(-25px); /* Increased for a more pronounced effect */
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+/* 카드별 배경색 */
+.card.pink { background: #FFD1DD; }
+.card.orange { background: #FFE8D4; }
+.card.yellow { background: #FFF4D4; }
+
+/* 말풍선 꼬리 */
+.card::after {
+  content: '';
+  position: absolute;
+  bottom: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 14px solid transparent;
+  border-right: 14px solid transparent;
+}
+
+.card.pink::after { border-top: 14px solid #FFD1DD; }
+.card.orange::after { border-top: 14px solid #FFE8D4; }
+.card.yellow::after { border-top: 14px solid #FFF4D4; }
+
+/* ⭐ 이모지 - 카드 위쪽 정중앙 */
+.card .emoji {
+  font-size: 42px;
+  margin-bottom: 16px;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+/* ⭐ 마우스 올리면 이모지 커지는 효과 */
+.card:hover .emoji {
+  transform: scale(1.3);
+}
+
+/* 아이콘들 - 정중앙 배치 */
+.card-icons {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.card-icons span {
+  font-size: 28px;
+  transition: transform 0.3s ease;
+}
+
+/* 마우스 올리면 아이콘도 살짝 커짐 */
+.card:hover .card-icons span {
+  transform: scale(1.15);
+}
+
+/* ⭐ 소제목 - 크게 */
+.card h3 {
+  font-size: 24px;
+  font-weight: 800;
+  color: #333;
+  margin-bottom: 14px;
+}
+
+/* 말풍선 텍스트 */
+.card p {
+  font-size: 15px;
+  color: #555;
+  line-height: 1.6;
+  background: rgba(255,255,255,0.7);
+  padding: 14px;
+  border-radius: 14px;
+}
+    
+    /* 공감 텍스트 */
+    .empathy {
+      text-align: center;
+      font-size: 24px;
+      font-weight: 700;
+      color: #333;
+      margin: 50px 0 60px; /* Adjusted */
+    }
+
+/* 인포그래픽 섹션 */
+.infographic-section {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: 20px;
+  max-width: 1100px;
+  margin: 60px auto 80px; /* Adjusted */
+  padding: 0 20px;
+}
+
+/* 카드 공통 - 개별 분리 + 그림자 */
+.info-card {
+  flex: 1;
+  max-width: 320px;
+  padding: 36px 28px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.1);
+}
+
+/* 카드별 배경색 */
+.card-goal {
+  background: #E3F2FD;
+}
+
+.card-cause {
+  background: #FFF8E1;
+}
+
+.card-solution {
+  background: #E8F5E9;
+}
+
+/* 아이콘 */
+.info-card .card-icon {
+  font-size: 52px;
+  margin-bottom: 16px;
+}
+
+/* 제목 */
+.info-card h3 {
+  font-size: 22px;
+  font-weight: 800;
+  color: #333;
+  margin-bottom: 20px;
+}
+
+/* 리스트 */
+.info-card ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  text-align: left;
+}
+
+.info-card li {
+  font-size: 15px;
+  color: #555;
+  margin-bottom: 12px;
+  padding: 12px 14px;
+  background: rgba(255,255,255,0.7);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.info-card li .icon {
+  font-size: 16px;
+}
+
+/* 원인 카드의 버튼 */
+.cause-button {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 10px 20px;
+  background: rgba(255,255,255,0.9);
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #666;
+  text-decoration: none;
+  border: 1px solid #ddd;
+}
+
+/* ⭐ 연결선 (| 와 →) */
+.flow-connector {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36px;
+  font-weight: bold;
+  color: #bbb;
+  min-width: 40px;
+}
+
+/* 서비스 제안 섹션 */
+.service-section {
+  margin: 80px auto 60px; /* Adjusted */
+  max-width: 1100px;
+  padding: 0 20px;
+}
+
+.service-section h2 {
+  text-align: center;
+  font-size: 26px;
+  font-weight: 800;
+  color: #333;
+  margin-bottom: 40px;
+}
+
+.service-cards {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+}
+
+.service-card {
+  flex: 1;
+  max-width: 320px;
+  padding: 32px 26px;
+  border-radius: 24px;
+  box-shadow: 0 8px 28px rgba(0,0,0,0.12);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+  text-align: center; /* Added for centering badges */
+}
+
+/* ⭐ 마우스 올리면 카드 올라가는 효과 */
+.service-card:hover {
+  transform: translateY(-25px); /* Increased for a more pronounced effect */
+  box-shadow: 0 20px 40px rgba(0,0,0,0.18);
+}
+
+/* ⭐ 카드별 배경색 */
+.service-card.matching {
+  background: linear-gradient(135deg, #FFE8EC 0%, #FFD4DC 100%);
+}
+
+.service-card.notification {
+  background: linear-gradient(135deg, #E3F2FD 0%, #BBDEFB 100%);
+}
+
+.service-card.recommend {
+  background: linear-gradient(135deg, #E8F5E9 0%, #C8E6C9 100%);
+}
+
+/* 아이콘 */
+.service-card .card-icon {
+  font-size: 48px;
+  text-align: center;
+  margin-bottom: 16px;
+  transition: transform 0.3s ease;
+}
+
+/* 마우스 올리면 아이콘 커짐 */
+.service-card:hover .card-icon {
+  transform: scale(1.2);
+}
+
+/* 뱃지 스타일 */
+.service-card .badge {
+  display: inline-block;
+  background: rgba(255,255,255,0.9);
+  padding: 10px 20px;
+  border-radius: 30px;
+  font-size: 18px;
+  font-weight: 800;
+  color: #333;
+  margin-bottom: 18px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+/* 설명 텍스트 */
+.service-card p {
+  font-size: 16px;
+  color: #555;
+  line-height: 1.8;
+  background: rgba(255,255,255,0.7);
+  padding: 16px;
+  border-radius: 16px;
+}
+
+.service-card p strong {
+  color: #333;
+  font-weight: 700;
+}
+
+/* CTA 섹션 */
+.cta-section {
+  text-align: center;
+  margin-top: 50px;
+  padding: 50px 40px;
+  border: 3px solid #FF7043;
+  border-radius: 24px;
+  background: #FFF8F5;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.cta-icon {
+  font-size: 48px;
+  margin-bottom: 16px;
+}
+
+.cta-section .label {
+  font-size: 22px;
+  font-weight: 700;
+  color: #222;
+  margin: 20px 0 30px 0; /* Adjusted margins */
+}
+
+.cta-section p {
+  margin-bottom: 20px; /* Added for spacing between text and buttons */
+}
+
+.cta-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.cta-button {
+  display: inline-block;
+  padding: 18px 40px;
+  border-radius: 50px;
+  font-size: 18px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+  transition: transform 0.2s;
+}
+
+.cta-button:hover {
+  transform: translateY(-3px);
+}
+
+.cta-button.survey-btn {
+  background: linear-gradient(135deg, #FF7043 0%, #FF5722 100%);
+  color: #fff;
+}
+
+.cta-button.survey-btn:hover {
+  box-shadow: 0 0 15px rgba(255, 112, 67, 0.6); /* Reddish glow */
+}
+
+.cta-button.demo-btn {
+  background: linear-gradient(135deg, #42A5F5 0%, #1E88E5 100%);
+  color: #fff;
+}
+
+.cta-button.demo-btn:hover {
+  box-shadow: 0 0 15px rgba(66, 165, 245, 0.6); /* Bluish glow */
+}
+
+.cta-button.demo-btn {
+  background: linear-gradient(135deg, #42A5F5 0%, #1E88E5 100%);
+  color: #fff;
+}
+
+.badges {
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+}
+
+.badges .badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #333;
+}
+
+.badges .badge span {
+  font-size: 20px;
+}
+  </style>
+</head>
+<body>
+  <div class="container">
+    
+    <!-- 헤더 -->
+    <div class="header">
+      <h1>기숙사 생활, 정말 불편하지 않으세요?</h1>
+    </div>
+    
+<div class="cards">
+  
+  <!-- 시설 이용 문제 -->
+  <div class="card pink">
+    <span class="emoji">😥</span>
+    <h3>시설 이용 문제</h3>
+    <div class="card-icons">
+      <span>🧺</span>
+      <span>🚿</span>
+    </div>
+    <p>"시설을 이용하고 싶을 때면 언제나 만석... 기약 없는 대기와 헛걸음을 반복해야 하는 비효율"</p>
+  </div>
+  
+  <!-- 룸메이트 문제 -->
+  <div class="card orange">
+    <span class="emoji">😮‍💨</span>
+    <h3>룸메이트 문제</h3>
+    <div class="card-icons">
+      <span>🕐</span>
+      <span>⏰</span>
+    </div>
+    <p>"서로 다른 라이프스타일, 정보의 비대칭으로 인한 갈등과 불편함의 연속"</p>
+  </div>
+  
+  <!-- 자취 고민 -->
+  <div class="card yellow">
+    <span class="emoji">🤔</span>
+    <h3>자취 고민</h3>
+    <div class="card-icons">
+      <span>🏠</span>
+      <span>💰</span>
+      <span>📍</span>
+    </div>
+    <p>"객관적인 지표 없이 감(Feel)으로 선택해야 하는 불확실성"</p>
+  </div>
+  
+</div>
+    
+    <!-- 공감 텍스트 -->
+    <div class="empathy">
+      이런 경험, 공감되시나요? 👇
+    </div>
+    
+<div class="infographic-section">
+  
+  <!-- 목표 카드 -->
+  <div class="info-card card-goal">
+    <div class="card-icon">🎯</div>
+    <h3>우리의 목표</h3>
+    <ul>
+      <li><span class="icon">✨</span> 데이터 기반 갈등 예방 매칭</li>
+      <li><span class="icon">✨</span> 실시간 모니터링을 통한 효율화</li>
+      <li><span class="icon">✨</span> 객관적 주거 의사결정 지원</li>
+    </ul>
+  </div>
+  
+  <!-- 연결선 | -->
+  <div class="flow-connector">|</div>
+  
+  <!-- 원인 카드 -->
+  <div class="info-card card-cause">
+    <div class="card-icon">⚠️</div>
+    <h3>현재 원인</h3>
+    <ul>
+      <li><span class="icon">❌</span> 운에 맡기는 '복불복'배정 방식</li>
+      <li><span class="icon">❌</span> 직접 확인해야하는 '아날로그 방식'</li>
+      <li><span class="icon">❌</span> '감'과 '카더라'에 의존하는 선택</li>
+    </ul>
+    <a href="#" class="cause-button">또 다른 원인은? ⬇️</a>
+  </div>
+  
+  <!-- 연결선 → -->
+  <div class="flow-connector">→</div>
+  
+  <!-- 해결방안 카드 -->
+  <div class="info-card card-solution">
+    <div class="card-icon">✅</div>
+    <h3>해결방안</h3>
+    <ul>
+      <li><span class="icon">💡</span> 갈등 비용을 없애는 '성향 정밀 분석'</li>
+      <li><span class="icon">💡</span> 시공간을 절약하는 '스마트 모니터링'</li>
+      <li><span class="icon">💡</span> 후회 없는 선택을 위한 '비교/판독 리포트'</li>
+    </ul>
+  </div>
+  
+</div>
+
+<div class="service-section">
+  <h2>🤔 이런 서비스가 생긴다면, 이용하시겠습니까?</h2>
+  <div class="service-cards">
+    
+    <div class="service-card matching">
+      <div class="card-icon">💕</div>
+      <span class="badge">매칭</span>
+      <p>생활 패턴을 분석해 룸메이트와의 매칭 성공률을 획기적으로 높여줍니다.</p>
+    </div>
+    
+    <div class="service-card notification">
+      <div class="card-icon">🔔</div>
+      <span class="badge">알림</span>
+      <p>실시간으로 시설 이용 현황을 파악하여 헛걸음할 일을 방지합니다.</p>
+    </div>
+    
+    <div class="service-card recommend">
+      <div class="card-icon">📊</div>
+      <span class="badge">추천</span>
+      <p>월세, 소음, 거리 등 복합적인 요소를 고려한 객관적인 데이터를 제공합니다.</p>
+    </div>
+    
+  </div>
+</div>
+
+<div class="cta-section">
+  <div class="cta-icon">📝</div>
+  <div class="label">이런 서비스가 있다면 사용해보시겠습니까?</div>
+  <p>기숙사 생활 경험을 공유해주시면 더 나은 서비스를 만드는 데 큰 도움이 됩니다.</p>
+  <div class="cta-buttons">
+    <a href="https://docs.google.com/forms/d/e/1FAIpQLSfAkzIWzyhfH_PykELFQBdqzMv3gBSNFIDU3xVjrPX7rPsyWg/viewform?usp=dialog" target="_blank" class="cta-button survey-btn" onclick="onSurveyClick()">📝 설문 참여하기</a>
+    <a href="demo.html" class="cta-button demo-btn" onclick="onDemoClick()">🚀 체험하기</a>
+  </div>
+  <div class="badges">
+    <div class="badge"><span>⏱️</span> 3분 소요</div>
+    <div class="badge"><span>🔒</span> 익명 응답</div>
+    <div class="badge"><span>🎁</span> 기프티콘 추첨</div>
+  </div>
+</div>
+  </div>
+<script src="app.js"></script>
+</body>
+</html>

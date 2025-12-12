@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>클릭 기록 보기</title>
+  
+  <!-- 폰트 연결 -->
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
+  
+  <style>
+    /* ========================================
+       기본 스타일 설정
+       ======================================== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Pretendard', sans-serif;
+      background: #f5f5f5;
+      padding: 40px 20px;
+      min-height: 100vh;
+    }
+    
+    /* ========================================
+       메인 컨테이너
+       ======================================== */
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 24px;
+      padding: 40px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+    }
+    
+    /* ========================================
+       제목 스타일
+       ======================================== */
+    h1 {
+      font-size: 28px;
+      font-weight: 800;
+      color: #333;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+    
+    .subtitle {
+      text-align: center;
+      color: #888;
+      margin-bottom: 30px;
+      font-size: 14px;
+    }
+    
+    /* ========================================
+       통계 박스
+       ======================================== */
+    .stats {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+    
+    .stat-box {
+      background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+      padding: 20px 28px;
+      border-radius: 16px;
+      text-align: center;
+      min-width: 100px;
+    }
+    
+    .stat-box .number {
+      font-size: 36px;
+      font-weight: 800;
+      color: #FF5722;
+    }
+    
+    .stat-box .label {
+      font-size: 14px;
+      color: #666;
+      margin-top: 4px;
+    }
+    
+    /* ========================================
+       테이블 스타일
+       ======================================== */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+    
+    /* 테이블 헤더 */
+    th {
+      background: linear-gradient(135deg, #FF7043 0%, #FF5722 100%);
+      color: #fff;
+      padding: 16px;
+      text-align: left;
+      font-weight: 700;
+      font-size: 15px;
+    }
+    
+    th:first-child {
+      border-radius: 12px 0 0 0;
+    }
+    
+    th:last-child {
+      border-radius: 0 12px 0 0;
+    }
+    
+    /* 테이블 셀 */
+    td {
+      padding: 16px;
+      text-align: left;
+      border-bottom: 1px solid #eee;
+      font-size: 15px;
+      color: #555;
+    }
+    
+    /* 행 호버 효과 */
+    tr:hover td {
+      background: #fff8f5;
+    }
+    
+    /* ========================================
+       버튼 그룹
+       ======================================== */
+    .btn-group {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 36px;
+      flex-wrap: wrap;
+    }
+    
+    .btn {
+      padding: 16px 32px;
+      border-radius: 50px;
+      font-size: 16px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    
+    .btn:hover {
+      transform: translateY(-3px);
+    }
+    
+    /* 메인으로 버튼 */
+    .btn-secondary {
+      background: #f0f0f0;
+      color: #333;
+    }
+    
+
+    
+    /* 삭제 버튼 */
+    .btn-danger {
+      background: linear-gradient(135deg, #ff6b6b 0%, #ee5253 100%);
+      color: #fff;
+      box-shadow: 0 4px 15px rgba(238,82,83,0.3);
+    }
+    
+    /* ========================================
+       빈 상태 메시지
+       ======================================== */
+    .empty {
+      text-align: center;
+      padding: 60px 20px;
+      color: #999;
+      font-size: 18px;
+    }
+    
+    .empty-icon {
+      font-size: 64px;
+      margin-bottom: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    
+    <!-- 페이지 제목 -->
+    <h1>📊 클릭 기록</h1>
+    <p class="subtitle">설문하기 / 보러가기 버튼 클릭 기록</p>
+    
+    <!-- 통계 박스 -->
+    <div class="stats">
+      <div class="stat-box">
+        <div class="number" id="totalCount">0</div>
+        <div class="label">전체</div>
+      </div>
+      <div class="stat-box">
+        <div class="number" id="surveyCount">0</div>
+        <div class="label">설문하기</div>
+      </div>
+      <div class="stat-box">
+        <div class="number" id="demoCount">0</div>
+        <div class="label">보러가기</div>
+      </div>
+    </div>
+    
+    <!-- 기록 테이블 -->
+    <table>
+      <thead>
+        <tr>
+          <th>번호</th>
+          <th>버튼 이름</th>
+          <th>클릭 시간</th>
+        </tr>
+      </thead>
+      <tbody id="logTable">
+        <!-- 자바스크립트로 내용 채워짐 -->
+      </tbody>
+    </table>
+    
+    <!-- 버튼 그룹 -->
+    <div class="btn-group">
+      <a href="index.html" class="btn btn-secondary">← 메인으로</a>
+
+      <button class="btn btn-danger" onclick="clearLogs()">🗑️ 기록 삭제</button>
+    </div>
+    
+  </div>
+
+  <script>
+    // ========================================
+    // 페이지 로드 시 기록 불러오기
+    // ========================================
+    
+    // loadLogs 함수: localStorage에서 기록을 읽어와 표에 표시
+    function loadLogs() {
+      
+      // 1. localStorage에서 저장된 기록 가져오기
+      var logsString = localStorage.getItem('clickLogs');
+      var logs = [];
+      
+      // 저장된 기록이 있으면 JSON으로 변환
+      if (logsString) {
+        logs = JSON.parse(logsString);
+      }
+      
+      // 2. 통계 계산하기
+      var totalCount = logs.length;
+      var surveyCount = 0;
+      var demoCount = 0;
+      
+      // 각 기록을 확인해서 버튼별 카운트
+      for (var i = 0; i < logs.length; i++) {
+        if (logs[i].button.indexOf('설문') !== -1) {
+          surveyCount++;
+        }
+        if (logs[i].button.indexOf('보러가기') !== -1 || logs[i].button.indexOf('체험') !== -1) {
+          demoCount++;
+        }
+      }
+      
+      // 3. 통계 숫자 업데이트
+      document.getElementById('totalCount').textContent = totalCount;
+      document.getElementById('surveyCount').textContent = surveyCount;
+      document.getElementById('demoCount').textContent = demoCount;
+      
+      // 4. 테이블 내용 생성
+      var tbody = document.getElementById('logTable');
+      
+      // 기록이 없으면 빈 상태 메시지 표시
+      if (logs.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="3" class="empty"><div class="empty-icon">📭</div>저장된 기록이 없습니다</td></tr>';
+        return;
+      }
+      
+      // 기록이 있으면 테이블 행 생성
+      var tableHTML = '';
+      for (var i = 0; i < logs.length; i++) {
+        tableHTML += '<tr>';
+        tableHTML += '<td>' + logs[i].id + '</td>';
+        tableHTML += '<td>' + logs[i].button + '</td>';
+        tableHTML += '<td>' + logs[i].time + '</td>';
+        tableHTML += '</tr>';
+      }
+      
+      tbody.innerHTML = tableHTML;
+    }
+    
+
+    
+    // ========================================
+    // 기록 삭제 기능
+    // ========================================
+    
+    function clearLogs() {
+      // 삭제 확인
+      var confirmDelete = confirm('정말로 모든 기록을 삭제하시겠습니까?\n이 작업은 되돌릴 수 없습니다.');
+      
+      if (confirmDelete) {
+        // localStorage에서 기록 삭제
+        localStorage.removeItem('clickLogs');
+        
+        // 테이블 새로고침
+        loadLogs();
+        
+        alert('모든 기록이 삭제되었습니다.');
+      }
+    }
+    
+    // ========================================
+    // 페이지 로드 시 자동 실행
+    // ========================================
+    
+    // 페이지가 완전히 로드되면 loadLogs 함수 실행
+    document.addEventListener('DOMContentLoaded', function() {
+      loadLogs();
+      console.log('✅ logs.html 로드 완료');
+    });
+  </script>
+</body>
+</html>
